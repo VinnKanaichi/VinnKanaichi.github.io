@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta property="og:image" content="https://www.alfari.my.id/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030712" />
+    <style>html,body,#root{background-color:#030712;min-height:100%;margin:0}</style>
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=1797338942" />
+    <meta
+      name="description"
+      content="Portofolio Vinn Putra — Creative Fullstack Developer & 3D WebGL Specialist."
+    />
+    <title>Vinn Putra | Portofolio</title>
+    <script>try{sessionStorage.removeItem("portfolio-intro-finished")}catch(e){}</script>
+    <script type="module" crossorigin src="/assets/index-HMYFoxMG.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-CbXtAM7H.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-vendor-BlrwGGOD.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-l5SMtPCD.js">
+    <link rel="modulepreload" crossorigin href="/assets/gsap-vendor-CoLNslfx.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-B3HgGfmS.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabase-vendor-DtuMx0jC.js">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-fOJvfYOR.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dbluqo3U.css">
+    <link rel="stylesheet" href="assets/mountain/hero.css?v=1797338942">
+    <link rel="stylesheet" href="assets/custom.css?v=1797338942">
+    <script defer src="assets/mountain/hero.js?v=1797338942"></script>
+    <script defer src="assets/card-extras.js?v=1797338942"></script>
+    <script defer src="assets/github.js?v=1797338942"></script>
+    <script defer src="assets/pz.js?v=1797338942"></script>
+  </head>
+  <body>
+    <section id="mtn-hero" aria-label="Hero">
+      <div class="mtn-visuals">
+        <div class="mtn-layers">
+          <div class="mtn-layer mtn-l1">
+            <img src="/assets/mountain/img10.svg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          </div>
+          <div class="mtn-layer mtn-l2">
+            <div class="mtn-clip">
+              <img src="/assets/mountain/img20.svg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+              <div class="mtn-grad"></div>
+            </div>
+            <div class="mtn-fill"></div>
+          </div>
+          <div class="mtn-title-layer">
+            <div class="mtn-title-wrap">
+              <h1 class="mtn-title"><span>Welcome To My</span><span>Portofolio</span></h1>
+            </div>
+          </div>
+          <div class="mtn-layer mtn-l4">
+            <div class="mtn-clip">
+              <img src="/assets/mountain/img30.svg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+              <div class="mtn-grad"></div>
+            </div>
+            <div class="mtn-fill"></div>
+          </div>
+          <div class="mtn-forest">
+            <img src="/assets/mountain/hutan.svg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          </div>
+          <div class="mtn-fade"></div>
+        </div>
+        <div class="mtn-cine">
+          <span class="mtn-cine__label">Putar tur otomatis</span>
+          <button id="cine-btn" class="mtn-cine__btn" type="button" aria-label="Putar scroll otomatis">
+            <span class="mtn-cine__ico"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div id="boot" aria-hidden="true">
+      <div class="boot__half boot__half--l"></div>
+      <div class="boot__half boot__half--r"></div>
+      <div class="boot__ui">
+        <div class="boot__num">0<span>%</span></div>
+        <div class="boot__bar"><span></span></div>
+        <div class="boot__txt">Memuat assets...</div>
+      </div>
+    </div>
+    <div id="root"></div>
+                <script>
+    (function(){
+      var el=document.getElementById('boot');
+      if(!el) return;
+      var num=el.querySelector('.boot__num'), bar=el.querySelector('.boot__bar span');
+      var t0=Date.now(), DUR=1250;
+      var iv=setInterval(function(){
+        var k=(Date.now()-t0)/DUR;
+        k=k<0?0:(k>1?1:k);
+        num.firstChild.nodeValue=Math.round(k*100);
+        bar.style.transform='scaleX('+k.toFixed(3)+')';
+        if(k>=1) clearInterval(iv);
+      },50);
+      setTimeout(function(){ el.classList.add('fade'); }, DUR+100);
+      setTimeout(function(){ el.classList.add('go'); }, DUR+320);
+      setTimeout(function(){ el.style.display='none'; }, DUR+1250);
+    })();
+    </script>
+  </body>
+</html>

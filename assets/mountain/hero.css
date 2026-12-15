@@ -1,0 +1,224 @@
+/* Mountain hero — diadaptasi dari ekawahyu-portofolio · t.me/kepental */
+/* body pakai overflow-x:hidden → bikin scroll container & matikan sticky, jadi di-clip */
+html,body{overflow-x:clip}
+#mtn-hero{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:180svh;
+  background:#030712;
+}
+@media (min-width:768px){#mtn-hero{height:225vh}}
+
+#mtn-hero .mtn-visuals{
+  position:sticky;
+  top:0;
+  width:100%;
+  height:100svh;
+  overflow:clip;
+  -webkit-user-select:none;
+  user-select:none;
+}
+#mtn-hero .mtn-layers{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:clip;
+}
+#mtn-hero .mtn-layer{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  will-change:transform;
+}
+#mtn-hero .mtn-layer img,
+#mtn-hero .mtn-forest img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#mtn-hero .mtn-l1{z-index:0;transform-origin:center bottom}
+#mtn-hero .mtn-l1 img{object-position:center 22%}
+
+#mtn-hero .mtn-l2{z-index:10;transform-origin:center bottom}
+#mtn-hero .mtn-l2 img{object-position:center 52%}
+#mtn-hero .mtn-l2 .mtn-clip{position:relative;width:100%;height:100%;overflow:hidden}
+
+#mtn-hero .mtn-l4{z-index:30;transform-origin:center bottom}
+#mtn-hero .mtn-l4 img{object-position:center 32%}
+#mtn-hero .mtn-l4 .mtn-clip{position:relative;width:100%;height:100%;overflow:hidden}
+
+#mtn-hero .mtn-fill{position:absolute;left:0;right:0;top:100%;background:#030712;pointer-events:none}
+#mtn-hero .mtn-l2 .mtn-fill{height:40vh}
+#mtn-hero .mtn-l4 .mtn-fill{height:68vh}
+
+#mtn-hero .mtn-grad{position:absolute;left:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(to top,#030712,transparent)}
+#mtn-hero .mtn-l2 .mtn-grad{height:5rem}
+#mtn-hero .mtn-l4 .mtn-grad{height:7rem}
+
+#mtn-hero .mtn-title-layer{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:0 1rem;
+  pointer-events:none;
+  opacity:0;
+  transform-origin:center center;
+  will-change:transform,opacity;
+}
+#mtn-hero .mtn-title-wrap{
+  width:100%;
+  max-width:64rem;
+  margin:0 auto;
+  text-align:center;
+  transform:translateY(-1rem);
+}
+@media (min-width:640px){#mtn-hero .mtn-title-wrap{transform:translateY(-2.5rem)}}
+@media (min-width:768px){#mtn-hero .mtn-title-wrap{transform:translateY(-3rem)}}
+
+#mtn-hero .mtn-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:900;
+  letter-spacing:-.025em;
+  line-height:1.08;
+  text-transform:uppercase;
+  color:#fff;
+  font-size:clamp(1.6rem,7.2vw,2.75rem);
+  -webkit-user-select:none;
+  user-select:none;
+}
+@media (min-width:640px){#mtn-hero .mtn-title{font-size:3rem}}
+@media (min-width:768px){#mtn-hero .mtn-title{font-size:3.75rem}}
+@media (min-width:1024px){#mtn-hero .mtn-title{font-size:4.5rem}}
+@media (min-width:1280px){#mtn-hero .mtn-title{font-size:6rem}}
+#mtn-hero .mtn-title span{display:block;white-space:nowrap}
+#mtn-hero .mtn-title span+span{margin-top:.25rem}
+
+#mtn-hero .mtn-forest{
+  position:absolute;
+  inset:0;
+  z-index:40;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  transform-origin:center 42%;
+  will-change:transform,opacity;
+}
+#mtn-hero .mtn-forest img{object-position:bottom}
+
+#mtn-hero .mtn-fade{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:35;
+  height:7rem;
+  pointer-events:none;
+  background:linear-gradient(to top,#030712,rgba(2,5,11,.9),transparent);
+}
+@media (min-width:768px){#mtn-hero .mtn-fade{height:11rem}}
+
+@media (max-width:767px){
+  #mtn-hero .mtn-l2 img{transform:scale(1.12);transform-origin:center 26%}
+  #mtn-hero .mtn-l4 img{transform:scale(1.22);transform-origin:center 18%}
+}
+
+#mtn-hero.is-fallback .mtn-visuals{position:relative}
+
+/* hero bawaan: teksnya diganti mountain hero, kartu lanyard tetap dipakai */
+.hero-root-section{
+  display:block!important;
+  min-height:0!important;
+  margin-bottom:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.hero-container-inner{display:none!important}
+
+/* kartu lanyard dibawa ke alur normal, tepat di bawah mountain hero */
+@media (min-width:768px){
+  .lanyard-card-container{
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    height:clamp(560px,84svh,1500px)!important;
+    margin:0 0 24px!important;
+  }
+}
+/* ---------- intro hero: elemen gunung muncul disusun ---------- */
+@keyframes mtnInSky{
+  from{opacity:0;transform:scale(1.07)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes mtnInRise{
+  from{opacity:0;transform:translateY(46px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes mtnInRiseBig{
+  from{opacity:0;transform:translateY(84px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes mtnInForest{
+  from{opacity:0;transform:scale(1.16)}
+  to{opacity:1;transform:scale(1)}
+}
+#mtn-hero .mtn-l1 img{animation:mtnInSky 1.5s cubic-bezier(.22,.72,.2,1) 2.30s both}
+#mtn-hero .mtn-l2 .mtn-clip{animation:mtnInRise 1.25s cubic-bezier(.22,.72,.2,1) 2.48s both}
+#mtn-hero .mtn-l4 .mtn-clip{animation:mtnInRiseBig 1.35s cubic-bezier(.22,.72,.2,1) 2.72s both}
+#mtn-hero .mtn-forest img{animation:mtnInForest 1.5s cubic-bezier(.22,.72,.2,1) 2.95s both}
+#mtn-hero .mtn-fade{animation:mtnInSky 1.4s cubic-bezier(.22,.72,.2,1) 2.7s both}
+
+@media (prefers-reduced-motion:reduce){
+  #mtn-hero .mtn-l1 img,
+  #mtn-hero .mtn-l2 .mtn-clip,
+  #mtn-hero .mtn-l4 .mtn-clip,
+  #mtn-hero .mtn-forest img,
+  #mtn-hero .mtn-fade{animation:none}
+}
+
+/* ---------- tombol panah: tur scroll otomatis ---------- */
+.mtn-cine{
+  position:absolute;left:50%;bottom:clamp(26px,6vh,64px);transform:translateX(-50%);
+  z-index:60;display:flex;flex-direction:column;align-items:center;gap:14px;
+  pointer-events:none;
+}
+.mtn-cine__label{
+  font-family:var(--font-body);font-size:clamp(.62rem,.85vw,.82rem);font-weight:600;
+  letter-spacing:.28em;text-transform:uppercase;color:#c6cfe4;
+  text-shadow:0 2px 18px #030712cc;
+}
+.mtn-cine__btn{
+  pointer-events:auto;cursor:pointer;
+  width:clamp(48px,4vw,60px);height:clamp(48px,4vw,60px);border-radius:50%;
+  display:grid;place-items:center;
+  background:#ffffff12;border:1px solid #ffffff3d;
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 26px #03071280,inset 0 1px 0 #ffffff2e;
+  transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;
+  animation:mtnCineBob 2.2s ease-in-out infinite;
+}
+.mtn-cine__btn:hover{background:#ffffff22;border-color:#f0c04099;transform:translateY(-3px);box-shadow:0 12px 30px #03071299}
+.mtn-cine__ico{
+  width:12px;height:12px;display:block;
+  border-right:2px solid #f0c040;border-bottom:2px solid #f0c040;
+  transform:rotate(45deg) translate(-2px,-2px);
+  transition:transform .25s,border-color .25s;
+}
+.mtn-cine__btn.is-on{background:#f0c040;border-color:#f0c040;animation:none}
+.mtn-cine__btn.is-on .mtn-cine__ico{
+  width:11px;height:11px;border:none;background:#1a1408;border-radius:2px;transform:none;
+}
+@keyframes mtnCineBob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media (max-width:767px){
+  .mtn-cine{bottom:26px}
+  .mtn-cine__label{letter-spacing:.2em}
+}
