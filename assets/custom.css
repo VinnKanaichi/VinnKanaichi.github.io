@@ -648,28 +648,84 @@
   .gh-duo{grid-template-columns:minmax(0,1fr)}
 }
 
-/* ---------- My Skill: motion ikut scroll (maju turun, mundur naik) ---------- */
-.ms-section{position:relative;width:100%;height:340vh;background:#fafafa;z-index:1}
-.ms-sticky{
-  position:sticky;top:0;height:100vh;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;background:#fafafa;
-}
-.ms-sticky::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(#0f172a14 1px,transparent 1px),linear-gradient(90deg,#0f172a14 1px,transparent 1px);
-  background-size:66px 66px;
-}
-.ms-stage{position:absolute;inset:0;z-index:1;pointer-events:none}
-.ms-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ms-t{font-family:var(--font-display);font-weight:900;font-size:150px;fill:#0b0d12}
+/* ---------- My Skill: hasil animasi video, digerakkan scroll ---------- */
+.ms-section{position:relative;width:100%;height:900vh;z-index:1}
+.ms-sticky{position:sticky;top:0;height:calc(100vh / var(--home-ui-scale,0.9));overflow:hidden;background:#fafafa}
 .ms-kicker{
-  position:absolute;top:clamp(26px,7vh,70px);left:0;right:0;text-align:center;z-index:2;
-  font-family:var(--font-body);font-size:clamp(.62rem,.9vw,.85rem);font-weight:700;
-  letter-spacing:.34em;text-transform:uppercase;color:#6b7280;
+  position:absolute;top:clamp(18px,4vh,44px);left:0;right:0;text-align:center;z-index:6;
+  font-family:var(--font-body);font-size:clamp(.58rem,.85vw,.78rem);font-weight:700;
+  letter-spacing:.34em;text-transform:uppercase;color:#8b94ab;pointer-events:none;
 }
-.ms-list{
-  position:absolute;bottom:clamp(28px,8vh,80px);left:0;right:0;text-align:center;z-index:2;
-  margin:0;font-family:var(--font-body);font-size:clamp(.66rem,.95vw,.9rem);font-weight:600;
-  letter-spacing:.18em;text-transform:uppercase;color:#8b94ab;opacity:0;
+.ms-scene{
+  position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-@media (max-width:767px){.ms-kicker,.ms-list{letter-spacing:.2em}}
+.ms-s1 .ms-intro{display:flex;align-items:center;gap:14px}
+.ms-dot{width:clamp(30px,4vw,46px);height:clamp(30px,4vw,46px);border-radius:50%;
+  background:linear-gradient(145deg,#e0b23c,#8a6a12);display:block}
+.ms-intro b{font-family:var(--font-display);font-weight:900;color:#0b0d12;
+  font-size:clamp(1.4rem,3.4vw,2.6rem);letter-spacing:-.02em}
+
+.ms-s2 .ms-chat{width:min(640px,84vw);display:flex;flex-direction:column;gap:16px}
+.ms-msg{display:flex;align-items:flex-start;gap:12px;opacity:0}
+.ms-msg--me{justify-content:flex-end}
+.ms-ava{width:42px;height:42px;border-radius:50%;background:#5865F2;color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.95rem;flex:none}
+.ms-ava--x{background:#3c4246}
+.ms-msg-b{display:flex;flex-direction:column;gap:5px}
+.ms-msg-n{font-family:var(--font-body);font-size:.74rem;color:#b9bbbe;font-weight:600}
+.ms-msg-n i{font-style:normal;opacity:.6;margin-left:6px}
+.ms-bub{display:inline-block;background:#36393f;color:#f2f3f5;padding:11px 15px;
+  border-radius:16px 16px 16px 4px;font-family:var(--font-body);font-size:clamp(.82rem,1.05vw,1rem);line-height:1.4}
+.ms-bub--me{background:#5865F2;border-radius:16px 16px 4px 16px}
+.ms-pill{position:absolute;right:7vw;bottom:12vh;background:#5865F2;color:#fff;
+  font-family:var(--font-body);font-weight:700;font-size:clamp(.78rem,1vw,.95rem);
+  padding:12px 20px;border-radius:999px;opacity:0;box-shadow:0 10px 30px #5865f255}
+
+.ms-big{
+  margin:0;display:flex;flex-direction:column;align-items:center;gap:.04em;
+  font-family:var(--font-display);font-weight:900;line-height:.96;letter-spacing:-.02em;
+  font-size:clamp(2rem,6.6vw,5.8rem);text-align:center;color:#f4f6fb;opacity:0;
+}
+.ms-s3 .ms-big,.ms-s4 .ms-big{color:#f2f3f5}
+.ms-minis{position:absolute;left:0;right:0;bottom:12vh;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.ms-mini{
+  display:inline-flex;align-items:center;gap:8px;opacity:0;
+  background:#36393f;color:#f2f3f5;border-radius:12px;padding:11px 16px;
+  font-family:var(--font-body);font-size:clamp(.76rem,1vw,.92rem);font-weight:600;
+}
+.ms-mini-ic{color:#8b94ab;font-weight:800}
+.ms-mini i{font-style:normal;opacity:.55;margin-left:4px}
+
+.ms-swatches{display:flex;gap:clamp(10px,1.8vw,24px);align-items:stretch}
+.ms-swatch{width:clamp(150px,20vw,280px);border-radius:16px;overflow:hidden;opacity:0;
+  background:#fff;border:1px solid #0f172a14;box-shadow:0 10px 30px #0f172a12;
+  display:flex;flex-direction:column}
+.ms-sw-b{display:block;height:clamp(100px,16vh,200px)}
+.ms-sw--w .ms-sw-b{background:#ffffff;border-bottom:1px solid #0f172a14}
+.ms-sw--k .ms-sw-b{background:#000000}
+.ms-sw--p .ms-sw-b{background:#5865F2}
+.ms-sw-t{padding:13px 15px;display:flex;flex-direction:column;gap:3px}
+.ms-sw-t b{font-family:var(--font-display);font-weight:900;color:#0b0d12;font-size:clamp(.9rem,1.4vw,1.25rem)}
+.ms-sw-t i{font-style:normal;font-family:monospace;color:#6b7280;font-size:.76rem;letter-spacing:.04em}
+
+.ms-srvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(1180px,88vw)}
+.ms-srv{background:#fff;border:1px solid #0f172a14;border-radius:16px;padding:16px;opacity:0;
+  display:flex;flex-direction:column;gap:7px;box-shadow:0 10px 26px #0f172a12}
+.ms-srv-ic{width:40px;height:40px;border-radius:11px;background:#5865F2;color:#fff;
+  display:grid;place-items:center;font-weight:900;font-family:var(--font-display)}
+.ms-srv b{font-family:var(--font-display);font-weight:800;color:#0b0d12;font-size:clamp(.85rem,1.15vw,1.05rem)}
+.ms-srv p{margin:0;font-family:var(--font-body);font-size:.74rem;line-height:1.5;color:#6b7280}
+
+.ms-s8 .ms-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ms-s8 .ms-t{font-family:var(--font-display);font-weight:900;font-size:100px;fill:#0b0d12}
+
+.ms-s9 .ms-end{font-family:var(--font-display);font-weight:900;letter-spacing:-.02em;
+  font-size:clamp(2.4rem,9vw,7rem);color:#0b0d12;opacity:0}
+
+@media (max-width:767px){
+  .ms-kicker{letter-spacing:.2em}
+  .ms-srvs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ms-swatches{gap:8px}
+  .ms-swatch{width:clamp(100px,30vw,160px)}
+}
