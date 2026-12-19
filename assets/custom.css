@@ -647,3 +647,29 @@
 @media (max-width:980px){
   .gh-duo{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ---------- My Skill: motion ikut scroll (maju turun, mundur naik) ---------- */
+.ms-section{position:relative;width:100%;height:340vh;background:#fafafa;z-index:1}
+.ms-sticky{
+  position:sticky;top:0;height:100vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;background:#fafafa;
+}
+.ms-sticky::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(#0f172a14 1px,transparent 1px),linear-gradient(90deg,#0f172a14 1px,transparent 1px);
+  background-size:66px 66px;
+}
+.ms-stage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ms-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ms-t{font-family:var(--font-display);font-weight:900;font-size:150px;fill:#0b0d12}
+.ms-kicker{
+  position:absolute;top:clamp(26px,7vh,70px);left:0;right:0;text-align:center;z-index:2;
+  font-family:var(--font-body);font-size:clamp(.62rem,.9vw,.85rem);font-weight:700;
+  letter-spacing:.34em;text-transform:uppercase;color:#6b7280;
+}
+.ms-list{
+  position:absolute;bottom:clamp(28px,8vh,80px);left:0;right:0;text-align:center;z-index:2;
+  margin:0;font-family:var(--font-body);font-size:clamp(.66rem,.95vw,.9rem);font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:#8b94ab;opacity:0;
+}
+@media (max-width:767px){.ms-kicker,.ms-list{letter-spacing:.2em}}
