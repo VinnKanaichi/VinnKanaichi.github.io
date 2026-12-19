@@ -280,6 +280,16 @@
     if (!raf) { raf = requestAnimationFrame(loop); }
   }
 
+  /* jaga urutan: GitHub Activity (aktivitas koding) harus SELALU di atas My Skill */
+  function jagaUrutan() {
+    if (!SEC) return;
+    var gh = document.getElementById('gh-activity');
+    if (!gh || gh.parentNode !== SEC.parentNode) return;
+    if (gh.compareDocumentPosition(SEC) & Node.DOCUMENT_POSITION_PRECEDING) {
+      gh.parentNode.insertBefore(SEC, gh.nextSibling);
+    }
+  }
+
   function pasang() {
     if (document.getElementById(ID)) return true;
     var ref = document.querySelector('.contact-root-section') || document.getElementById('Contact');
@@ -299,6 +309,7 @@
     ukurFokus();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ukurFokus);
 
+    jagaUrutan();
     t = p = hit();
     gambar();
 
@@ -313,6 +324,7 @@
   var n = 0;
   var tmr = setInterval(function () {
     pasang();
+    jagaUrutan();
     if (++n > 120) {
       clearInterval(tmr);
       setInterval(pasang, 1500);
